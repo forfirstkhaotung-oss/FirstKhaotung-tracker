@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>#FirstKhaotung Counter</title>
+  <style>
+    body {
+      font-family: 'Helvetica', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f9f0ff;
+    }
+    h1 {
+      font-size: 36px;
+      color: #6a1b9a;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    #counter {
+      font-size: 80px;
+      color: #ab47bc;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 16px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>#FirstKhaotung Tweets</h1>
+  <div id="counter">0</div>
+  <p>Live count from Google Sheets</p>
+
+  <script>
+    // Replace this with your Google Sheets CSV link
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS3JOvadhacwadOOmLRvjnjNJ2B-krSCYTboU4Vd8zSlu6Vjd1U_pL49fd2BkEiYr6MGQdsA0ziNaOW/pubhtml"; 
+    const counter = document.getElementById("counter");
+
+    async function updateCounter() {
+      try {
+        const response = await fetch(sheetURL);
+        const text = await response.text();
+        const lines = text.split("\n");
+        const number = lines[1]; // second line = your number in B1
+        counter.innerText = number;
+      } catch (err) {
+        console.error("Error fetching counter:", err);
+      }
+    }
+
+    // Update every 30 seconds
+    updateCounter();
+    setInterval(updateCounter, 30000);
+  </script>
+</body>
+</html>
